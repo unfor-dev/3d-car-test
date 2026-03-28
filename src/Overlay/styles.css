@@ -1,0 +1,2916 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto+Flex:opsz,wght@8..144,100..1000&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Michroma&family=Orbitron:wght@400..900&display=swap');
+
+@font-face {
+  font-family: "Dimensions";
+  font-weight: 400;
+  src: url("../../public/Font/f3.woff2") format("woff2"),
+    url("../../public/Font/f3.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Aeonik3";
+  font-weight: 300;
+  src: url("../../public/Font/aeonik3.woff2") format("woff2"),
+    url("../../public/Font/aeonik3.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Aeonik4";
+  font-weight: 400;
+  src: url("../../public/Font/aeonik4.woff2") format("woff2"),
+    url("../../public/Font/aeonik4.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Aeonik5";
+  font-weight: 500;
+  src: url("../../public/Font/aeonik5.woff2") format("woff2"),
+    url("../../public/Font/aeonik5.woff") format("woff");
+}
+
+
+/* Base Styles */
+.container {
+  /* Absolute UI */
+  /* background-color: #070713; */
+  /* background-color: #040611; */
+  /* background-color: #050505; */
+  /* background-color: #222; */
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-family: 'Aeonik4', sans-serif;
+  pointer-events: none;
+  width: 100%;
+  overflow-x: hidden;
+  /* Mobil touch scroll uchun */
+  touch-action: pan-y;
+  /* background: linear-gradient(
+    180deg,
+    #000000 0%,
+    #040611 60%,
+    #000000 100%
+  ); */
+  background: #000000;
+}
+
+.main-wrapper {
+  /* Container */
+  width: 1200px;
+  margin: 0 auto;
+  z-index: -1;
+  background: transparent;
+}
+
+
+/* ==========================================================
+   HEADER
+   ========================================================== */
+
+.header {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 30px;
+  pointer-events: none;
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  pointer-events: all;
+}
+
+/* ==========================================================
+   BURGER BUTTON
+   ========================================================== */
+
+.burger {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background-color: #2a2a2c;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0;
+  transition: transform 0.3s ease;
+}
+
+.burger:hover {
+  transform: scale(1.05);
+}
+
+.burger__line {
+  display: block;
+  width: 20px;
+  height: 1px;
+  background-color: white;
+  transition: transform 0.4s cubic-bezier(0.76, 0, 0.24, 1),
+    opacity 0.3s ease;
+  will-change: transform;
+}
+
+.burger--active .burger__line:first-child {
+  transform: translateY(4.5px) rotate(45deg);
+}
+
+.burger--active .burger__line:last-child {
+  transform: translateY(-4.5px) rotate(-45deg);
+}
+
+/* ==========================================================
+   SOUND BUTTON - Bars animation
+   ========================================================== */
+
+.sound-button {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 10px 0;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.sound-button__text {
+  font-family: 'Aeonik4', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Bars container */
+.sound-button__bars {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 14px;
+}
+
+/* Individual bar */
+.sound-button__bar {
+  width: 2px;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 1px;
+  transform-origin: center;
+  will-change: transform;
+}
+
+/* ==========================================================
+   LOGO
+   ========================================================== */
+
+.logo {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  pointer-events: all;
+  color: white;
+  font-size: 16px;
+  font-weight: 300;
+}
+
+/* 360deg transition ko'p browserlarda (360deg == 0deg) sababli "snap" bo'lib, hunuk ko'rinishi mumkin.
+   Shuning uchun hoverda transform transition emas, keyframes spin ishlatamiz. */
+.logo__copy {
+  display: inline-block;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+@keyframes logoSpin {
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+
+  to {
+    transform: translate3d(0, 0, 0) rotate(360deg);
+  }
+}
+
+.logo__text {
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+  margin-left: 5px;
+  /* 2 qatordan 1 qatorni ko'rsatamiz */
+  height: 1.2em;
+}
+
+/* Gap muammosi shundan chiqadi: transform bilan .logo__code ko'rinmay qolsa ham, u layoutda joy egallab qoladi.
+   Shuning uchun 2 ta tayyor "row" qilib, hoverda butun stackni yuqoriga suramiz. */
+.logo__stack {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.logo__row {
+  font-family: "Aeonik3", sans-serif;
+  display: flex;
+  align-items: baseline;
+  gap: 0.3em;
+  height: 1.2em;
+  line-height: 1.2em;
+}
+
+.logo:hover .logo__copy {
+  animation: logoSpin 0.6s cubic-bezier(0.76, 0, 0.24, 1) 1;
+}
+
+.logo:hover .logo__stack {
+  transform: translate3d(0, -1.2em, 0);
+}
+
+/* ==========================================================
+   MENU PANEL
+   ========================================================== */
+
+.menu {
+  height: 100vh;
+  background-color: rgba(3, 2, 6, 0.9);
+  backdrop-filter: blur(13.1px);
+  position: fixed;
+  right: 0;
+  top: 0;
+  color: white;
+  pointer-events: all;
+  z-index: 99;
+  overflow: hidden;
+  /* Mobile touch scroll - canvas pointer-events JS bilan o'chiriladi */
+  touch-action: auto;
+  -webkit-overflow-scrolling: touch;
+  /* GPU acceleration */
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* Background vertical text */
+.menu__bg-text {
+  position: absolute;
+  bottom: 40px;
+  right: 5px;
+  font-family: 'Aeonik4', sans-serif;
+  font-size: 150px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.02);
+  writing-mode: sideways-lr;
+  text-orientation: mixed;
+  letter-spacing: 20px;
+  text-transform: uppercase;
+  pointer-events: none;
+  z-index: 0;
+  user-select: none;
+  line-height: 0.8;
+}
+
+.menu__body {
+  box-sizing: border-box;
+  height: 100%;
+  padding: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  /* Kichik height uchun scroll */
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.menu__links {
+  display: flex;
+  flex-direction: column;
+  font-size: 56px;
+  font-weight: 500;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.menu__title {
+  color: rgb(192, 189, 189);
+  border-bottom: 1px solid rgb(153, 153, 153);
+  text-transform: uppercase;
+  font-size: 10px;
+  margin: 0 0 40px 0;
+  padding-bottom: 10px;
+}
+
+.menu__links a {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.menu__links a:hover {
+  color: #ffffff98;
+}
+
+.menu__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  pointer-events: all;
+}
+
+.menu__item-dot {
+  width: 8px;
+  height: 8px;
+  background-color: white;
+  border-radius: 50%;
+  position: absolute;
+  left: -30px;
+}
+
+.menu__footer {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.menu__footer a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  transition: color 0.3s ease;
+  font-size: 13px;
+}
+
+.menu__footer a:hover {
+  color: white;
+}
+
+.menu__curve {
+  position: absolute;
+  top: 0;
+  left: -99px;
+  width: 100px;
+  height: 100%;
+  fill: rgba(7, 8, 17, 1);
+  stroke: none;
+}
+
+
+/* Section Styles */
+/* Default: Fixed px (height <= 500px uchun) */
+.section {
+  width: 100%;
+  height: 900px; /* Fixed px - kichik height da qotib turadi */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Section-1: Height > 570px bo'lganda vh ga o'tadi */
+/* @media (min-height: 571px) {
+  .section-1 {
+    height: 100vh;
+    height: 100dvh;
+  }
+} */
+/* Section 1 */
+.section-1 {
+  flex-direction: column;
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  /* Flex olib tashlanmaydi, lekin ichidagi elementlar absolute bo'ladi */
+}
+
+
+.header-h1 {
+  color: rgba(255, 255, 255, 0.9);
+  text-align: center;
+  -webkit-text-stroke-width: .001em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  font-family: 'Dimensions', sans-serif;
+  /* height ga nisbatan: clamp(MIN, vh-based, MAX) */
+  font-size: clamp(130px, 75vh, 690px);
+  font-weight: 300;
+  word-spacing: 10px;
+  letter-spacing: 5px;
+  line-height: 0.5;
+  margin: 0;
+  margin-bottom: 95px;
+}
+
+.header-info-wrapper {
+  position: absolute;
+  bottom: 135px; /* Fixed px - kichik height da */
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 40px;
+  box-sizing: border-box;
+  color: white;
+  font-family: 'Aeonik3', sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  z-index: 1;
+  margin-bottom: -25px;
+}
+
+@media (min-height: 571px) {
+  .header-info-wrapper {
+    bottom: 15%; /* vh ga o'tadi */
+  }
+}
+
+.header-info-1,
+.header-info-2 {
+  margin: 0;
+  transition: opacity 0.3s ease;
+}
+
+.header-info-1 {
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.header-info-2 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.time-label {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.time-value {
+  font-family: 'Roboto Flex', monospace;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  font-weight: 300;
+}
+
+/* Section 1 - Scroll Indicator */
+.section-1-scroll-indicator {
+  position: absolute;
+  bottom: 4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+  opacity: 0;
+  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: section1FadeIn 1s ease 1.5s forwards;
+  will-change: opacity, transform;
+}
+
+.section-1-scroll-indicator.hidden {
+  opacity: 0 !important;
+  transform: translateX(-50%) translateY(20px);
+}
+
+.section-1-scroll-indicator .scroll-text {
+  font-family: 'Aeonik3', sans-serif;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 3.5px;
+  color: rgba(255, 255, 255, 1);
+}
+
+.section-1-scroll-indicator .scroll-arrow {
+  animation: scrollArrowBounce 2s ease-in-out infinite;
+}
+
+.section-1-scroll-indicator .scroll-arrow svg {
+  width: 28px;
+  height: 28px;
+  stroke: rgba(255, 255, 255, 0.9);
+}
+
+@keyframes scrollArrowBounce {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(8px);
+    opacity: 0.5;
+  }
+}
+
+@keyframes section1FadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* Section 2 */
+
+.section-2 {
+  height: 900px; /* Fixed px - kichik height da */
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr auto;
+  padding: 0;
+  z-index: 1;
+  /* background-color: gray; */
+}
+
+/* Section-2: Height > 550px bo'lganda vh ga o'tadi */
+@media (min-height: 551px) {
+  .section-2 {
+    height: 100vh;
+    height: 100dvh;
+  }
+}
+.about-content{
+  grid-column: 1;
+  grid-row: 1;
+  padding: 40px;
+  display: flex;
+  justify-self: start;
+  align-self: start;
+}
+.location-tag {
+  font-family: "Michroma", sans-serif;
+  font-size: 50px;
+  font-weight: 300;
+  line-height: 1;
+  margin: 0;
+  padding: 70px;
+  text-transform: uppercase;
+  text-align: end;
+  color: rgba(255, 255, 255, 0.5);
+}
+.location-tag strong {
+  color: rgba(255, 255, 255, 1);
+  opacity: 1;
+  font-weight: 800;
+}
+
+.work-content {
+  grid-column: 1;
+  grid-row: 3;
+  padding: 40px;
+  display: flex;
+  justify-self: center;
+  align-self: end;
+}
+
+.work-title {
+  backdrop-filter: blur(3px);
+  border-radius: 10px;
+  font-family: "Michroma", sans-serif;
+  font-size: 50px;
+  font-weight: 300;
+  line-height: 1.3;
+  margin: 0;
+  padding: 70px;
+  text-transform: uppercase;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+}
+.work-title strong {
+  color: rgba(255, 255, 255, 1);
+  font-weight: 800;
+  opacity: 1;
+}
+
+.location-tag,
+.work-title {
+  overflow: hidden;
+}
+
+
+/* Section 3 */
+.section-3 {
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.section-3-content {
+  width: 97%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 1;
+  backdrop-filter: blur(40px);
+  padding: 60px 100px;
+  border-radius: 12px;
+}
+
+.section-3-title {
+  font-family: "Michroma", sans-serif;
+  font-size: 48px;
+  font-weight: 400;
+  color: white;
+  text-transform: uppercase;
+  margin: 0 0 50px 0;
+  padding: 20px 40px;
+  letter-spacing: 3px;
+  line-height: 1.2;
+  /* background: rgba(255, 255, 255, 0.03); */
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(0, 0, 0, 0.2) 100%);
+  width: fit-content;
+  position: relative;
+  text-align: center;
+}
+
+/* Burchak border'lar - chap yuqori va o'ng pastki */
+.section-3-title::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  border-left: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.section-3-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 20px;
+  height: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  border-right: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.section-3-text {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 900px;
+  gap: 24px;
+  align-items: center;
+}
+
+.section-3-paragraph {
+  font-family: 'Aeonik3', sans-serif;
+  font-size: 18px;
+  color: rgba(255, 255, 255, 1);
+  line-height: 1.85;
+  margin: 0;
+  padding: 24px 32px;
+  letter-spacing: 0.2px;
+  text-align: center;
+  background: rgba(27, 42, 60, 0.566);
+  width: 100%;
+  box-sizing: border-box;
+  position: relative;
+  
+}
+
+/* Burchak border'lar paragraph'lar uchun - chap yuqori va o'ng pastki */
+.section-3-paragraph::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.5);
+  border-left: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.section-3-paragraph::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 20px;
+  height: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+  border-right: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Section 4 - Skills */
+.section-4 {
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 1100px; /* Fixed px - kichik height da */
+  padding: 80px 0;
+}
+
+@media (min-height: 771px) {
+  .section-4 {
+    height: 120vh;
+  }
+}
+
+.section-4-content {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0 60px;
+  z-index: 1;
+}
+
+.section-4-title {
+  font-family: "Michroma", sans-serif;
+  font-size: 48px;
+  font-weight: 400;
+  color: white;
+  text-transform: uppercase;
+  margin: 0 0 40px 0;
+  padding: 20px 40px;
+  letter-spacing: 3px;
+  line-height: 1.2;
+  /* background: rgba(255, 255, 255, 0.03); */
+  width: fit-content;
+  position: relative;
+  text-align: center;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(0, 0, 0, 0.2) 100%);
+}
+
+/* Burchak border'lar title uchun */
+.section-4-title::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.5);
+  border-left: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.section-4-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 20px;
+  height: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+  border-right: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.skills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+  width: 100%;
+  max-width: 900px;
+  backdrop-filter: blur(90px);
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.skill-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 12px;
+  flex: 0 1 170px;
+  min-width: 150px;
+  max-width: 200px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(0, 0, 0, 0.2) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  pointer-events: all;
+  position: relative;
+  will-change: transform;
+}
+
+.skill-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.5);
+  border-left: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.skill-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+  border-right: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.skill-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-3px);
+}
+
+.skill-icon {
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: rgba(255, 255, 255, 0.8);
+  /* Icon bu yerga keladi */
+}
+
+.skill-name {
+  font-family: 'Aeonik3', sans-serif;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+  text-align: center;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.skill-tag {
+  display: inline-block;
+  padding: 6px 12px;
+  font-family: 'Aeonik4', sans-serif;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.9);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(0, 0, 0, 0.2) 100%);
+  border: 0.5px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  position: relative;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  pointer-events: all;
+  will-change: transform;
+}
+
+.skill-tag::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 2px 0 0 0;
+}
+
+.skill-tag::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0 0 2px 0;
+}
+
+.skill-tag:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(0, 0, 0, 0.3) 100%);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+/* Skills Groups Wrapper */
+.skills-groups-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 30px;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Skills Groups */
+.skills-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 34px 15px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(0, 0, 0, 0.25) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  position: relative;
+  backdrop-filter: blur(40px);
+}
+
+
+.skills-group.skills-tools {
+  grid-column: 1 / -1;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.skills-group-title {
+  font-family: "Michroma", sans-serif;
+  font-size: 21px;
+  font-weight: 400;
+  color: white;
+  text-transform: uppercase;
+  margin: 0 0 30px 0;
+  padding: 12px 25px;
+  letter-spacing: 2px;
+  line-height: 1.2;
+  width: fit-content;
+  position: relative;
+  text-align: center;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(0, 0, 0, 0.2) 100%);
+}
+
+.skills-group-title::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.5);
+  border-left: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.skills-group-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 14px;
+  height: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+  border-right: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.skills-group .skills-tags {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  justify-content: center;
+  gap: 10px;
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+
+/* Section 5 */
+.section-5 {
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 720px; /* Fixed px - kichik height da */
+}
+
+@media (min-height: 771px) {
+  .section-5 {
+    height: 80vh;
+  }
+}
+
+.section-5-content {
+  width: 97%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 1;
+  backdrop-filter: blur(40px);
+  padding: 60px 100px;
+  border-radius: 12px;
+}
+
+.section-5-text {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 900px;
+  gap: 24px;
+  align-items: center;
+}
+
+.section-5-paragraph {
+  font-family: 'Aeonik3', sans-serif;
+  font-size: 18px;
+  color: rgba(255, 255, 255, 1);
+  line-height: 1.85;
+  margin: 0;
+  padding: 24px 32px;
+  letter-spacing: 0.2px;
+  text-align: center;
+  background: rgba(27, 42, 60, 0.566);
+  width: 100%;
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* Burchak border'lar paragraph'lar uchun - chap yuqori va o'ng pastki */
+.section-5-paragraph::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  border-left: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.section-5-paragraph::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 20px;
+  height: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  border-right: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* Section 6 - My Works Styles */
+.section-6 {
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  padding: 0;
+  position: relative;
+  z-index: 2; /* Section-7 ustida turishi uchun */
+  /* Full-width trick - breaks out of container */
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  /* Smooth fade out - JS lerp bilan boshqariladi */
+  will-change: opacity, transform;
+  padding-bottom: 70px;
+  margin-bottom: -70px; /* Section-7 ni 70px yopadi (shapka) */
+  /* Hover/click o'chirilgan, faqat scroll ishlaydi */
+  pointer-events: none;
+  touch-action: pan-y;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+/* Section-6 background - alohida div, to'liq ekranni yopadi */
+.section-6-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 500vw;
+  height: 100vh;
+  background:
+  radial-gradient(
+    80% 60% at 50% 0%,
+    rgba(30, 20, 80, 0.15),
+    transparent 60%
+  ),
+  linear-gradient(
+    180deg,
+    #000000,
+    #040611
+  );
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.section-6-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.section-6-content {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 3;
+  pointer-events: none;
+}
+
+
+.section-6-title {
+  font-family: "Michroma", sans-serif;
+  font-size: 6vw;
+  font-weight: 400;
+  line-height: 0.9;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  width: fit-content;
+  padding: 2rem;
+  border-radius: 10px;
+  position: relative;
+  z-index: 4;
+  pointer-events: none;
+  cursor: default;
+}
+
+
+.section-6-word {
+  display: inline-block;
+  white-space: nowrap;
+  position: relative;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.section-6-word-1 {
+  font-family: "Michroma", sans-serif;
+  font-weight: 400;
+  letter-spacing: 3px;
+  position: relative;
+  z-index: 6;
+}
+
+.section-6-word-2 {
+  font-family: "Michroma", sans-serif;
+  font-weight: 400;
+  letter-spacing: 4px;
+  position: relative;
+  z-index: 6;
+}
+
+.section-6-title .split-char {
+  display: inline-block;
+  visibility: visible;
+  pointer-events: none;
+}
+/* Section 7 - My Works */
+.section-7{
+  height: 100vh;
+  height: 100dvh;
+}
+.section-8{
+  height: 80vh;
+  height: 80dvh;
+}
+.section-9{
+  height: 80vh;
+  height: 80dvh;
+}
+.section-10{
+  height: 80vh;
+  height: 80dvh;
+}
+.section-11{
+  height: 80vh;
+  height: 80dvh;
+}
+.section-12{
+  height: 80vh;
+  height: 80dvh;
+}
+.section-13{
+  height: 80vh;
+  height: 80dvh;
+}
+.section-14{
+  height: 80vh;
+  height: 80dvh;
+  z-index: 2;
+}
+.section-15-button {
+  font-family: "Michroma", sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  color: white;
+  text-transform: uppercase;
+  margin: 0;
+  padding: 18px 36px;
+  letter-spacing: 3px;
+  line-height: 1.2;
+  width: fit-content;
+  position: relative;
+  text-align: center;
+  text-decoration: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(0, 0, 0, 0.15) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  pointer-events: all;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(10px);
+}
+
+/* Hover glow effect */
+.section-15-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.5);
+  border-left: 1px solid rgba(255, 255, 255, 0.5);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.section-15-button::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 20px;
+  height: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+  border-right: 1px solid rgba(255, 255, 255, 0.5);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.section-15-button:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(0, 0, 0, 0.2) 100%);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-3px);
+  box-shadow: 
+    0 10px 40px rgba(0, 0, 0, 0.3),
+    0 0 30px rgba(255, 255, 255, 0.05);
+  letter-spacing: 5px;
+}
+
+.section-15-button:hover::before {
+  width: 30px;
+  height: 30px;
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+.section-15-button:hover::after {
+  width: 30px;
+  height: 30px;
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+.section-15-button:active {
+  transform: translateY(-1px);
+  transition: all 0.1s ease;
+}
+.section-15{
+  height: 80vh;
+  height: 80dvh;
+}
+
+
+/* ==========================================================
+   FOOTER
+   ========================================================== */
+
+footer {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #030306;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  pointer-events: all;
+  z-index: 90;
+  /*
+   * MUHIM: Mobil touch scroll uchun
+   * data-lenis-prevent-touch atributi footer'dagi touch eventlarni
+   * Lenis dan o'tkazadi — native scroll ishlaydi
+   * touch-action: auto — browser native scroll gesture'larni handle qiladi
+   */
+  touch-action: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Background animated lines */
+.footer__bg-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+}
+
+.footer__bg-line {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(255, 255, 255, 0.03) 20%,
+    rgba(255, 255, 255, 0.06) 50%,
+    rgba(255, 255, 255, 0.03) 80%,
+    transparent
+  );
+  animation: lineMove 8s ease-in-out infinite;
+}
+
+.footer__bg-line::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(255, 255, 255, 0.15),
+    transparent
+  );
+  animation: lineGlow 8s ease-in-out infinite;
+}
+
+@keyframes lineMove {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scaleY(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scaleY(1.02);
+  }
+}
+
+@keyframes lineGlow {
+  0% {
+    top: -100px;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    top: calc(100% + 100px);
+    opacity: 0;
+  }
+}
+
+/* Main content container */
+.footer__content {
+  width: 100%;
+  height: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 100px 60px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+  gap: 40px;
+}
+
+/* Titles - tepada */
+
+.footer__title {
+  font-family: 'Aeonik5', sans-serif;
+  font-size: 90px;
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.footer__title-1 {
+  font-family: 'Aeonik5', sans-serif;
+  font-size: 85px;
+  margin: 0;
+  line-height: 1;
+}
+
+/* Cover Animation Wrapper */
+.footer__cover-wrapper {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  overflow: hidden;
+  padding: 10px 20px;
+  border-radius: 8px;
+  background: transparent;
+  transition: background 0.4s ease;
+}
+
+
+/* Cover Title */
+.footer__title--cover {
+  font-family: 'Aeonik5', sans-serif;
+  font-size: 90px;
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.4);
+  position: relative;
+  z-index: 2;
+  /* GPU acceleration - qotmasligi uchun */
+  will-change: color, opacity;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  /* Smooth transition */
+  transition: color 0.4s ease, -webkit-text-stroke 0.4s ease;
+}
+
+.footer__cover-wrapper:hover .footer__title--cover {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0);
+  color: #fff;
+  /* Shake animatsiyasini olib tashladim - qotishga sabab bo'layotgan edi */
+  /* Faqat glow effect */
+  text-shadow:
+    0 0 20px rgba(255, 255, 255, 0.25),
+    0 0 40px rgba(255, 255, 255, 0.1);
+}
+
+/* Beams Container */
+.footer__cover-beams {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 1;
+  border-radius: 8px;
+  /* GPU acceleration */
+  transform: translateZ(0);
+  will-change: opacity;
+}
+
+.footer__cover-wrapper:hover .footer__cover-beams {
+  opacity: 1;
+}
+
+/* Individual Beams - optimized */
+.footer__cover-beam {
+  position: absolute;
+  height: 1px;
+  width: 150%;
+  left: -25%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.5) 50%,
+    transparent 100%
+  );
+  opacity: 0.6;
+  /* GPU acceleration */
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.footer__cover-beam--1 {
+  top: 25%;
+  animation: beamMove 3s linear infinite;
+}
+
+.footer__cover-beam--2 {
+  top: 50%;
+  animation: beamMove 3s linear infinite 1s;
+}
+
+.footer__cover-beam--3 {
+  top: 75%;
+  animation: beamMove 3s linear infinite 2s;
+}
+
+@keyframes beamMove {
+  0% { transform: translate3d(-30%, 0, 0); }
+  100% { transform: translate3d(30%, 0, 0); }
+}
+
+/* Sparkles - simplified for performance */
+.footer__cover-sparkles {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.15) 1px, transparent 1px),
+    radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 100% 100%;
+  /* GPU acceleration */
+  transform: translateZ(0);
+  will-change: opacity;
+}
+
+.footer__cover-wrapper:hover .footer__cover-sparkles {
+  opacity: 1;
+}
+
+/* Info section - o'rtada */
+.footer__info {
+  display: flex;
+  justify-content: flex-start;
+  gap: 100px;
+  padding: 50px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+.footer__info-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer__label {
+  font-family: 'Aeonik4', sans-serif;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.footer__link {
+  font-family: 'Aeonik4', sans-serif;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer__link:hover {
+  color: #fff;
+}
+
+.footer__text {
+  font-family: 'Aeonik4', sans-serif;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Social links - pastda, copyright ustida */
+.footer__socials {
+  display: flex;
+  gap: 50px;
+  padding: 40px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer__social {
+  font-family: 'Aeonik4', sans-serif;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.5);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer__social:hover {
+  color: #fff;
+}
+
+/* Copyright - eng pastda */
+.footer__copyright {
+  font-family: 'Aeonik4', sans-serif;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.3);
+  padding-top: 30px;
+}
+
+/* ==========================================================
+   RESPONSIVE STYLES
+   1200px dan 250px gacha, har 100px
+   ========================================================== */
+
+
+/* ==========================================================
+   1200px - Large Desktop
+   ========================================================== */
+@media only screen and (max-width: 1200px) {
+  /* Container */
+  .main-wrapper {
+    width: 100%;
+  }
+
+  /* Header / Section 1 */
+  .header-h1 {
+    word-spacing: 7px;
+    letter-spacing: -4px;
+    /* margin-top: 520px; */
+  }
+
+  /* Section 3, 5 - About, Skills Text */
+  .section-3-content,
+  .section-5-content {
+    padding: 50px 60px;
+  }
+
+}
+
+
+/* ==========================================================
+   1100px
+   ========================================================== */
+@media only screen and (max-width: 1100px) {
+  /* Header / Section 1 */
+  .header-h1 {
+    font-size: 672px;
+  }
+
+  /* Section 2 */
+  .location-tag,
+  .work-title {
+    font-size: 45px;
+  }
+
+  /* Section 3, 4 - Titles */
+  .section-3-title,
+  .section-4-title {
+    font-size: 43px;
+  }
+
+  /* Footer */
+  .footer__content {
+    padding: 90px 50px 55px;
+  }
+
+  .footer__info {
+    gap: 70px;
+  }
+}
+
+
+/* ==========================================================
+   1000px
+   ========================================================== */
+@media only screen and (max-width: 1000px) {
+  /* Header / Section 1 */
+  .header-h1 {
+    font-size: 600px;
+    letter-spacing: -8px;
+    /* margin-top: 450px; */
+    line-height: 0.7;
+  }
+
+
+  /* Section 3, 5 */
+  .section-3-content,
+  .section-5-content {
+    padding: 45px 50px;
+  }
+
+  /* Section 4 - Skills */
+  .skills-grid {
+    gap: 14px;
+  }
+
+  .skills-groups-wrapper {
+    gap: 25px;
+  }
+
+  /* Section 6 */
+  .section-6-title {
+    font-size: 5.5vw;
+  }
+
+  /* Section 15 - Button */
+  .section-15-button {
+    font-size: 22px;
+    padding: 16px 32px;
+  }
+
+  /* Footer */
+  .footer__title,
+  .footer__title--cover {
+    font-size: 85px;
+  }
+
+  .footer__title-1 {
+    font-size: 80px;
+  }
+}
+
+
+/* ==========================================================
+   900px - Tablet
+   ========================================================== */
+@media only screen and (max-width: 900px) {
+  /* Header / Section 1 */
+  .header-h1 {
+    font-size: 600px;
+    letter-spacing: -8px;
+    /* margin-top: 430px; */
+    line-height: 0.7;
+  }
+
+  .menu__links {
+    font-size: 50px;
+    margin-top: 60px;
+  }
+  .menu__footer a{
+    font-size: 12px;
+  }
+
+
+  /* Section 2 */
+  .location-tag,
+  .work-title {
+    font-size: 38px;
+    padding: 50px;
+  }
+
+  /* Section 3, 4, 5 */
+  .section-3-title,
+  .section-4-title {
+    font-size: 39px;
+  }
+
+  .section-3-paragraph,
+  .section-5-paragraph {
+    font-size: 16px;
+    padding: 22px 26px;
+  }
+
+  .section-3-content,
+  .section-5-content {
+    padding: 40px;
+  }
+
+  /* Section 4 - Skills */
+  .section-4-content {
+    padding: 0 20px;
+  }
+
+  .skills-grid {
+    gap: 12px;
+  }
+
+  .skills-groups-wrapper {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    width: 100%;
+  }
+
+  .skills-group {
+    width: 100%;
+  }
+
+  .skills-group.skills-tools {
+    max-width: 100%;
+  }
+
+  /* Section 6 */
+  .section-6-title {
+    font-size: 6vw;
+  }
+
+  /* Section 15 - Button */
+  .section-15-button {
+    font-size: 20px;
+    padding: 14px 28px;
+    letter-spacing: 2px;
+  }
+
+  /* Footer */
+  .footer__titles {
+    margin-bottom: 30px;
+  }
+
+  .footer__title-1 {
+    font-size: 70px;
+  }
+
+
+  .footer__cover-wrapper {
+    padding: 8px 15px;
+  }
+}
+
+
+/* ==========================================================
+   800px
+   ========================================================== */
+@media only screen and (max-width: 800px) {
+  /* Header / Section 1 */
+  .header-h1 {
+    font-size: 500px;
+    letter-spacing: -6px;
+    /* margin-top: 300px; */
+    line-height: 0.9;
+  }
+  .header-info-1 {
+    font-size: 11px;
+  }
+  .time-label {
+    font-size: 9px;
+  }
+  .time-value {
+    font-size: 12px;
+  }
+
+  /* Section 3, 4, 5 */
+  .section-3-title,
+  .section-4-title {
+    font-size: 35px;
+  }
+
+  .section-3-content,
+  .section-5-content {
+    padding: 35px;
+  }
+
+  /* Section 6 */
+  .section-6-title {
+    font-size: 6.5vw;
+  }
+
+  /* Footer */
+  .footer__content {
+    padding: 70px 35px 45px;
+  }
+
+  .footer__title,
+  .footer__title--cover {
+    font-size: 70px;
+  }
+
+  .footer__title-1 {
+    font-size: 70px;
+  }
+
+  .footer__info {
+    gap: 45px;
+  }
+}
+
+
+/* ==========================================================
+   700px - Mobile Landscape
+   ========================================================== */
+@media only screen and (max-width: 700px) {
+  /* Container */
+  .main-wrapper {
+    padding: 0 25px;
+  }
+
+  /* Header */
+  .burger {
+    width: 50px;
+    height: 50px;
+  }
+
+  .sound-button__text {
+    font-size: 11px;
+  }
+
+  .logo {
+    font-size: 14px;
+    margin-top: 20px;
+  }
+
+  /* Menu */
+  .menu {
+    width: 60%;
+  }
+
+  .menu__body {
+    padding: 100px 70px;
+  }
+
+  .menu__links {
+    font-size: 45px;
+    margin-top: 70px;
+  }
+
+  .menu__bg-text {
+    font-size: 100px;
+    bottom: 65px;
+  }
+
+  /* Header / Section 1 */
+  .header-h1 {
+    font-size: 400px;
+    font-weight: 300;
+    word-spacing: -8px;
+    letter-spacing: 1px;
+    line-height: 0.8;
+    margin-bottom: 225px;
+  }
+
+  .header-info-wrapper {
+    padding: 0 25px;
+  }
+
+  /* Scroll Indicator */
+  .section-1-scroll-indicator .scroll-text {
+    font-size: 0.65rem;
+    letter-spacing: 2.5px;
+  }
+
+  .section-1-scroll-indicator .scroll-arrow svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  /* Section 2 */
+  .location-tag,
+  .work-title {
+    font-size: 38px;
+  }
+  .about-content{
+    padding-left: 0px;
+  }
+
+  /* Section 3, 4, 5 */
+  .section-3,
+  .section-4,
+  .section-5 {
+    height: auto;
+    min-height: 900px; /* Fixed px - kichik height da */
+    padding: 50px 0;
+  }
+
+  @media (min-height: 771px) {
+    .section-3,
+    .section-4,
+    .section-5 {
+      min-height: 100vh;
+    }
+  }
+
+  .section-3-title,
+  .section-4-title {
+    font-size: 31px;
+    padding: 16px 28px;
+    margin-bottom: 35px;
+  }
+
+  .section-3-content,
+  .section-5-content {
+    padding: 30px 25px;
+  }
+
+  .section-3-text,
+  .section-5-text {
+    gap: 18px;
+  }
+
+  .section-3-paragraph,
+  .section-5-paragraph {
+    font-size: 15px;
+    padding: 18px 22px;
+    line-height: 1.75;
+  }
+
+  /* Section 4 - Skills */
+  .section-4-content {
+    padding: 0 15px;
+  }
+
+  .skills-grid {
+    gap: 10px;
+    padding: 16px;
+  }
+
+  .skill-item {
+    padding: 14px 10px;
+    min-width: 120px;
+  }
+
+  .skill-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .skill-name {
+    font-size: 12px;
+  }
+
+  .skills-group {
+    padding: 28px 15px;
+  }
+
+  .skills-group-title {
+    font-size: 18px;
+    padding: 12px 20px;
+    margin-bottom: 22px;
+  }
+
+  .skill-tag {
+    font-size: 11px;
+    padding: 6px 11px;
+  }
+
+  /* Section 6 */
+  .section-6-title {
+    font-size: 7vw;
+    padding: 1.8rem;
+  }
+
+  /* Section 15 - Button */
+  .section-15-button {
+    font-size: 18px;
+    padding: 14px 26px;
+  }
+
+  /* Footer */
+  .footer__content {
+    padding: 100px 15px 40px;
+  }
+
+  .footer__title,
+  .footer__title--cover {
+    font-size: 55px;
+  }
+
+  .footer__title-1 {
+    font-size: 55px;
+  }
+
+  .footer__cover-wrapper {
+    padding: 7px 12px;
+  }
+
+  .footer__info {
+    gap: 40px;
+    padding: 35px 0;
+  }
+
+  .footer__socials {
+    gap: 30px;
+    padding: 30px 0;
+  }
+
+  .footer__social {
+    font-size: 14px;
+  }
+}
+
+
+/* ==========================================================
+   600px - Mobile Portrait
+   ========================================================== */
+@media only screen and (max-width: 600px) {
+  .main-wrapper {
+    padding: 0;
+  }
+
+  /* Header */
+  .burger {
+    width: 48px;
+    height: 48px;
+  }
+
+  .logo {
+    font-size: 14px;
+    margin-top: 0px;
+  }
+
+  /* Header / Section 1 */
+  .header-h1 {
+    font-size: 350px;
+  }
+
+
+  /* Scroll Indicator */
+  .section-1-scroll-indicator .scroll-text {
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+  }
+
+  .section-1-scroll-indicator .scroll-arrow svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  /* Menu */
+  .menu__body {
+    padding: 65px 48px;
+  }
+  .menu__item-dot{
+    left: -24px;
+    width: 7px;
+    height: 7px;
+  }
+
+  .menu__links {
+    font-size: 36px;
+    gap: 8px;
+    margin-top: 50px;
+  }
+
+  .menu__title {
+    font-size: 9px;
+    margin-bottom: 30px;
+  }
+
+  .menu__footer {
+    font-size: 11px;
+    margin-bottom: 50px;
+    gap: 15px;
+  }
+
+  .menu__footer a {
+    font-size: 12px;
+  }
+
+  .menu__bg-text {
+    font-size: 95px;
+    letter-spacing: 15px;
+  }
+
+  /* Section 2 */
+  .section-2 {
+    grid-template-rows: 1fr 1fr;
+  }
+
+  .location-tag,
+  .work-title {
+    font-size: 32px;
+  }
+
+  /* Section 3, 4, 5 */
+  .section-3,
+  .section-4,
+  .section-5 {
+    padding: 50px 0;
+  }
+
+  .section-3-title,
+  .section-4-title {
+    font-size: 27px;
+    padding: 14px 24px;
+    margin-bottom: 30px;
+  }
+
+  .section-3-content,
+  .section-5-content {
+    padding: 25px 18px;
+  }
+
+  .section-3-text,
+  .section-5-text {
+    gap: 16px;
+  }
+
+  .section-3-paragraph,
+  .section-5-paragraph {
+    font-size: 17px;
+    padding: 16px 20px;
+    line-height: 1.7;
+  }
+
+  /* Section 4 - Skills */
+  .section-4-content {
+    padding: 0 12px;
+  }
+
+  .skills-grid {
+    gap: 10px;
+    padding: 14px;
+  }
+
+  .skill-item {
+    padding: 12px 8px;
+    min-width: 100px;
+  }
+
+  .skill-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+
+  .skills-group {
+    padding: 24px 12px;
+  }
+
+  .skills-group-title {
+    font-size: 16px;
+    padding: 10px 18px;
+    margin-bottom: 20px;
+  }
+
+  .skill-tag {
+    font-size: 10px;
+    padding: 5px 10px;
+  }
+
+  /* Section 6 */
+  .section-6-title {
+    font-size: 7.5vw;
+    padding: 1.5rem;
+  }
+
+  /* Section 15 - Button */
+  .section-15-button {
+    font-size: 16px;
+    padding: 12px 24px;
+  }
+
+  /* Footer */
+  .footer__cover-wrapper {
+    padding: 6px 10px;
+  }
+
+  .footer__cover-beam {
+    height: 1px;
+  }
+
+  .footer__info {
+    flex-direction: column;
+    gap: 24px;
+    padding: 30px 0;
+  }
+
+  .footer__info-block {
+    gap: 6px;
+  }
+
+  .footer__label {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+
+  .footer__link,
+  .footer__text {
+    font-size: 15px;
+  }
+
+  .footer__socials {
+    gap: 24px;
+    padding: 25px 0;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .footer__social {
+    font-size: 13px;
+  }
+
+  .footer__copyright {
+    font-size: 11px;
+    padding-top: 18px;
+  }
+
+  .footer__bg-lines {
+    mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+  }
+}
+
+
+/* ==========================================================
+   500px
+   ========================================================== */
+@media only screen and (max-width: 500px) {
+  /* Header / Section 1 */
+  .header-h1 {
+    font-size: 295px;
+    margin-bottom: 140px;
+    word-spacing: -15px;
+    letter-spacing: -0.2px;
+  }
+
+  .header-info-1 {
+    font-size: 11px;
+  }
+
+  /* Menu */
+  .menu__links {
+    font-size: 30px;
+    margin-top: 70px;
+  }
+
+  /* Section 2 */
+  .location-tag,
+  .work-title {
+    font-size: 28px;
+    padding: 40px;
+  }
+
+  .about-content{
+    margin-top: 50px;
+  }
+  
+  .work-content{
+    margin-bottom: 20px;
+  }
+
+  /* Section 3, 4, 5 */
+  .section-3-title,
+  .section-4-title {
+    font-size: 25px;
+    padding: 12px 20px;
+  }
+
+  .section-3-paragraph,
+  .section-5-paragraph {
+    font-size: 16px;
+    padding: 14px 18px;
+  }
+
+  /* Section 6 */
+  .section-6-title {
+    font-size: 8vw;
+  }
+
+  /* Section 15 - Button */
+  .section-15-button {
+    font-size: 14px;
+    padding: 12px 22px;
+    letter-spacing: 2px;
+  }
+}
+
+
+/* ==========================================================
+   400px - Small Mobile
+   ========================================================== */
+@media only screen and (max-width: 400px) {
+  /* Header */
+  .header {
+    padding: 15px 15px;
+  }
+
+  .header__actions {
+    gap: 17px;
+  }
+
+  .burger__line {
+    width: 16px;
+  }
+
+  .logo {
+    font-size: 13px;
+  }
+
+  /* Header / Section 1 */
+  .header-h1{
+    font-size: 197px;
+    margin-top: -25px;
+    word-spacing: 1.5px;
+    letter-spacing: 2.8px;
+    margin-bottom: 140px;
+  }
+
+  
+  .header-info-wrapper {
+    /* transform: translateY(-110px); */
+    gap: 15px;
+    margin-bottom: 8px;
+  }
+
+  .header-info-1 {
+    line-height: 1.2;
+    font-family: 'Aeonik4', sans-serif;
+  }
+
+  .time-label {
+    font-size: 9px;
+    font-family: 'Aeonik4', sans-serif;
+  }
+
+  .time-value {
+    font-size: 12px;
+  }
+
+  /* Scroll Indicator */
+  .section-1-scroll-indicator .scroll-text {
+    font-size: 0.55rem;
+  }
+
+  .section-1-scroll-indicator .scroll-arrow svg {
+    width: 20px;
+    height: 20px;
+  }
+  .section-1-scroll-indicator {
+    bottom: 3rem;
+  }
+
+  /* Menu */
+  .menu {
+    width: 100%;
+  }
+  .menu__bg-text {
+    font-size: 115px;
+    letter-spacing: 18px;
+  }
+
+  .menu__body {
+    padding: 67px 48px;
+  }
+
+  .menu__footer a {
+    font-size: 11px;
+  }
+
+  /* Section 2 */
+  .location-tag,
+  .work-title {
+    font-size: 25px;
+    padding: 20px;
+  }
+  .about-content{
+    padding-left: 15px;
+  }
+
+  /* Section 3, 4, 5 */
+  .section-3,
+  .section-4,
+  .section-5 {
+    padding: 40px 0;
+  }
+
+  .section-3-title,
+  .section-4-title {
+    font-size: 22px;
+    padding: 10px 16px;
+    margin-bottom: 25px;
+  }
+
+  .section-3-content,
+  .section-5-content {
+    padding: 20px 15px;
+  }
+
+  .section-3-text,
+  .section-5-text {
+    gap: 14px;
+  }
+
+  .section-3-paragraph,
+  .section-5-paragraph {
+    font-size: 16px;
+    padding: 12px 14px;
+  }
+
+  /* Section 4 - Skills */
+  .skills-grid {
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .skill-item {
+    padding: 10px 6px;
+    min-width: 80px;
+  }
+
+  .skill-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .skill-name {
+    font-size: 10px;
+  }
+
+  .skills-group {
+    padding: 20px 10px;
+  }
+
+  .skills-group-title {
+    font-size: 14px;
+    padding: 8px 14px;
+    margin-bottom: 16px;
+  }
+
+  .skill-tag {
+    font-size: 9.6px;
+    padding: 4px 8px;
+  }
+
+  /* Section 6 */
+  .section-6-title {
+    font-size: 8.5vw;
+    padding: 1.2rem;
+  }
+
+  /* Section 15 - Button */
+  .section-15-button {
+    font-size: 13px;
+    padding: 10px 20px;
+  }
+
+  /* Footer */
+  .footer__title,
+  .footer__title--cover {
+    font-size: 41px;
+  }
+
+  .footer__title-1 {
+    font-size: 41px;
+  }
+}
+
+
+/* ==========================================================
+   350px - Extra Small Mobile
+   ========================================================== */
+@media only screen and (max-width: 350px) {
+  .burger {
+    width: 40px;
+    height: 40px;
+  }
+
+  .sound-button__bars {
+    height: 9px;
+  }
+
+  .logo {
+    font-size: 12px;
+  }
+
+  /* Header / Section 1 */
+  .header-info-wrapper {
+    gap: 12px;
+  }
+
+
+  /* Section 3, 4, 5 */
+  .section-3-title,
+  .section-4-title {
+    font-size: 19px;
+    padding: 8px 14px;
+    margin-bottom: 20px;
+  }
+
+  .section-3-paragraph,
+  .section-5-paragraph {
+    font-size: 15px;
+    padding: 10px 12px;
+  }
+
+  /* Section 4 - Skills */
+  .skill-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .skills-group-title {
+    font-size: 13px;
+  }
+
+  .skill-tag {
+    font-size: 8.6px;
+    padding: 3px 7px;
+  }
+
+  /* Section 6 */
+  .section-6-title {
+    font-size: 9vw;
+    padding: 1rem;
+  }
+
+  /* Section 15 - Button */
+  .section-15-button {
+    font-size: 12px;
+    padding: 10px 18px;
+  }
+
+  /* Footer */
+  .footer__label {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .footer__link,
+  .footer__text {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .footer__social {
+    font-size: 11px;
+  }
+
+  .footer__copyright {
+    font-size: 9px;
+  }
+}
+
+
+/* ==========================================================
+   300px - Minimum Mobile
+   ========================================================== */
+@media only screen and (max-width: 300px) {
+  /* Header */
+  .burger__line {
+    width: 15px;
+  }
+
+  .sound-button__text {
+    font-size: 9px;
+  }
+
+  /* Header / Section 1 */
+  .header-h1 {
+    font-size: 160px;
+    margin-top: -55px;
+  }
+  .header-info-wrapper{
+    margin-bottom: 23px;
+  }
+
+  .header-info-1 {
+    font-size: 9px;
+  }
+
+  .time-label{
+    font-size: 9px;
+  }
+
+  /* Menu */
+  .menu__links {
+    font-size: 23px;
+  }
+
+  .menu__bg-text {
+    font-size: 80px;
+  }
+
+  /* Section 2 */
+  .location-tag,
+  .work-title {
+    font-size: 20px;
+  }
+  .about-content{
+    padding-left: 15px;
+  }
+
+  /* Section 3, 4, 5 */
+  .section-3-title,
+  .section-4-title {
+    font-size: 17px;
+    padding: 6px 12px;
+  }
+
+  .section-3-paragraph,
+  .section-5-paragraph {
+    font-size: 14px;
+    padding: 8px 10px;
+  }
+
+  /* Section 4 - Skills */
+  .skill-item {
+    min-width: 70px;
+  }
+
+  .skill-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+
+  /* Section 6 */
+  .section-6-title {
+    font-size: 10vw;
+  }
+
+  /* Section 15 - Button */
+  .section-15-button {
+    font-size: 11px;
+    padding: 8px 16px;
+    letter-spacing: 1.5px;
+  }
+}
+
+
+/* ==========================================================
+   250px - Absolute Minimum
+   ========================================================== */
+@media only screen and (max-width: 250px) {
+  /* Header */
+
+  .burger {
+    width: 32px;
+    height: 32px;
+  }
+
+  .logo {
+    font-size: 11px;
+  }
+  .sound-button__text{
+    display: none;
+  }
+
+  /* Header / Section 1 */
+  .header-h1 {
+    font-size: 130px;
+  }
+
+  .time-value {
+    font-size: 10px;
+  }
+
+  /* Menu */
+
+  /* Section 2 */
+  .location-tag,
+  .work-title {
+    font-size: 17px;
+  }
+  .about-content{
+    padding-left: 16px;
+  }
+
+  /* Section 3, 4, 5 */
+  .section-3-title,
+  .section-4-title {
+    font-size: 15px;
+  }
+
+  .section-3-paragraph,
+  .section-5-paragraph {
+    font-size: 13px;
+  }
+
+  /* Section 6 */
+  .section-6-title {
+    font-size: 11vw;
+  }
+
+  /* Section 15 - Button */
+  .section-15-button {
+    font-size: 10px;
+    padding: 8px 14px;
+  }
+
+  /* Footer */
+  .footer__content {
+    padding: 45px 16px 50px;
+  }
+  .footer__title,
+  .footer__title--cover {
+    font-size: 30px;
+  }
+
+  .footer__title-1 {
+    font-size: 30px;
+  }
+}
+
+
+/* ==========================================================
+   HEIGHT-BASED RESPONSIVE - Menu uchun (700px dan boshlanadi)
+   ========================================================== */
+
+/* Juda kichik height - 450px gacha */
+@media (max-height: 450px) {
+  .menu__body {
+    padding: 50px 40px;
+  }
+
+  .menu__title {
+    font-size: 11px;
+    margin: 0 0 15px 0;
+  }
+
+  .menu__links {
+    font-size: 27px;
+    gap: 3px;
+    margin-top: 10px;
+  }
+
+  .menu__item-dot {
+    width: 5px;
+    height: 5px;
+    left: -15px;
+  }
+
+  .menu__footer {
+    gap: 10px;
+  }
+
+  .menu__footer a {
+    font-size: 12px;
+  }
+
+  .menu__bg-text {
+    font-size: 63px;
+    letter-spacing: 10px;
+  }
+}
+
+/* Kichik height - 550px gacha */
+@media (max-height: 550px) and (min-height: 451px) {
+  .menu__body {
+    padding: 60px 50px;
+  }
+
+  .menu__title {
+    font-size: 12px;
+    margin: 0 0 20px 0;
+  }
+
+  .menu__links {
+    font-size: 33px;
+    gap: 5px;
+    margin-top: 15px;
+  }
+
+  .menu__item-dot {
+    width: 6px;
+    height: 6px;
+    left: -18px;
+  }
+
+  .menu__footer a {
+    font-size: 13px;
+  }
+
+  .menu__bg-text {
+    font-size: 83px;
+    letter-spacing: 12px;
+  }
+}
+
+/* O'rtacha kichik height - 700px gacha */
+@media (max-height: 700px) and (min-height: 551px) {
+  .menu__body {
+    padding: 70px 60px;
+  }
+
+  .menu__links {
+    font-size: 41px;
+    gap: 6px;
+    margin-top: 20px;
+  }
+
+  .menu__item-dot {
+    width: 6px;
+    height: 6px;
+    left: -20px;
+  }
+
+  .menu__footer a {
+    font-size: 14px;
+  }
+
+  .menu__bg-text {
+    font-size: 103px;
+  }
+}
+
+
+
+

@@ -1,0 +1,237 @@
+/**
+ * Custom Loader Styles
+ * ====================
+ * Professional animated loader
+ * Faqat oq va qora ranglar
+ */
+
+.custom-loader {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.custom-loader.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ========================================
+   CONTENT CONTAINER
+   ======================================== */
+.loader-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+  z-index: 2;
+}
+
+/* ========================================
+   ANIMATED LINES BACKGROUND
+   ======================================== */
+.loader-lines {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  gap: 30px;
+  opacity: 0.08;
+  width: 80vw;
+  max-width: 600px;
+  justify-content: center;
+}
+
+.loader-line {
+  width: 1px;
+  height: 70vh;
+  max-height: 500px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(255, 255, 255, 0.6) 30%,
+    rgba(255, 255, 255, 1) 50%,
+    rgba(255, 255, 255, 0.6) 70%,
+    transparent 100%
+  );
+  animation: lineMove 3s ease-in-out infinite;
+}
+
+/* Har bir line uchun turli balandlik */
+.loader-line:nth-child(1) { height: 50vh; animation-delay: 0s; }
+.loader-line:nth-child(2) { height: 60vh; animation-delay: 0.2s; }
+.loader-line:nth-child(3) { height: 70vh; animation-delay: 0.4s; }
+.loader-line:nth-child(4) { height: 65vh; animation-delay: 0.3s; }
+.loader-line:nth-child(5) { height: 55vh; animation-delay: 0.1s; }
+.loader-line:nth-child(6) { height: 60vh; animation-delay: 0.25s; }
+.loader-line:nth-child(7) { height: 70vh; animation-delay: 0.45s; }
+.loader-line:nth-child(8) { height: 58vh; animation-delay: 0.15s; }
+.loader-line:nth-child(9) { height: 52vh; animation-delay: 0.35s; }
+
+@keyframes lineMove {
+  0%, 100% {
+    transform: scaleY(0.3);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* ========================================
+   PROGRESS SECTION
+   ======================================== */
+.loader-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.loader-bar {
+  width: 200px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  position: relative;
+}
+
+.loader-fill {
+  height: 100%;
+  background: #fff;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+/* Glow effect on fill */
+.loader-fill::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 10px;
+  background: radial-gradient(ellipse, rgba(255, 255, 255, 0.6), transparent);
+  filter: blur(4px);
+}
+
+.loader-percent {
+  font-family: 'Michroma', sans-serif;
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 3px;
+  transition: opacity 0.3s ease;
+}
+
+/* ========================================
+   ENTER BUTTON
+   ======================================== */
+.loader-enter {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 2.5rem;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.loader-enter.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  animation: buttonPulse 2s ease-in-out infinite;
+}
+
+.loader-enter:hover {
+  border-color: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.loader-enter:hover .enter-icon {
+  transform: translateX(5px);
+}
+
+@keyframes buttonPulse {
+  0%, 100% {
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+  50% {
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+}
+
+.enter-text {
+  font-family: 'Michroma', sans-serif;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+.enter-icon {
+  display: flex;
+  align-items: center;
+  transition: transform 0.3s ease;
+}
+
+.enter-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ========================================
+   HINT TEXT
+   ======================================== */
+.loader-hint {
+  font-family: 'Aeonik4', sans-serif;
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 1px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.5s ease 0.2s;
+}
+
+.loader-hint.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 480px) {
+  .loader-bar {
+    width: 150px;
+  }
+
+  .loader-enter {
+    padding: 0.875rem 2rem;
+  }
+
+  .enter-text {
+    font-size: 0.65rem;
+  }
+
+  .loader-lines {
+    gap: 25px;
+  }
+
+  .loader-line {
+    height: 200px;
+  }
+}
